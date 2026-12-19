@@ -140,8 +140,12 @@ document.getElementById('bookingForm').addEventListener('submit', async (e)=>{
     if(data.formWaitingUrl){
       // Let n8n finish the workflow, then read its ending: a rejected
       // booking (taken slot / invalid details) must not show success.
-      const waitRes=await fetch(data.formWaitingUrl).catch(()=>null);
-      if(waitRes) endingText=await waitRes.text().catch(()=>endingText);
+      for(let i=0;i<12;i++){
+        const waitRes=await fetch(data.formWaitingUrl).catch(()=>null);
+        if(waitRes) endingText=await waitRes.text().catch(()=>endingText);
+        if(/تم تأكيد الحجز|Booking Confirmed|الموعد محجوز|already booked|غير صحيح|invalid/i.test(endingText)) break;
+        await new Promise(r=>setTimeout(r,1000));
+      }
     }
     const rejected=/الموعد محجوز|already booked|choose another time|اختر وقت|رقم.*غير صحيح|invalid|غير صالح|في الماضي|past date/i.test(endingText);
     if(rejected){
