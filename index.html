@@ -39,23 +39,23 @@
 
   <form id="bookingForm" action="https://salma-clinics.app.n8n.cloud/form/clinic-booking-form" method="post" enctype="multipart/form-data">
     <label id="labelName" for="name">الاسم</label>
-    <input id="name" name="الاسم | Name" required autocomplete="name">
+    <input id="name" name="field-0" required autocomplete="name">
 
     <label id="labelMobile" for="mobile">رقم الموبايل</label>
-    <input id="mobile" name="رقم الموبايل | Mobile Number" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+    <input id="mobile" name="field-1" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
 
     <label id="labelService" for="service">الخدمة</label>
-    <select id="service" name="الخدمة | Service" required>
+    <select id="service" name="field-2" required>
       <option value="كشف | Checkup" data-ar="كشف" data-en="Checkup">كشف</option>
       <option value="تنظيف | Cleaning" data-ar="تنظيف" data-en="Cleaning">تنظيف</option>
       <option value="متابعة | Follow-up" data-ar="متابعة" data-en="Follow-up">متابعة</option>
     </select>
 
     <label id="labelDate" for="date">التاريخ</label>
-    <input id="date" name="التاريخ | Date" type="date" required>
+    <input id="date" name="field-3" type="date" required>
 
     <label id="labelTime" for="time">الوقت</label>
-    <select id="time" name="الوقت | Time" required>
+    <select id="time" name="field-4" required>
       <option value="11:00 ص | 11:00 AM" data-ar="11:00 ص" data-en="11:00 AM">11:00 ص</option>
       <option value="1:00 م | 1:00 PM" data-ar="1:00 م" data-en="1:00 PM">1:00 م</option>
       <option value="5:00 م | 5:00 PM" data-ar="5:00 م" data-en="5:00 PM">5:00 م</option>
