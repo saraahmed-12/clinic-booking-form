@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز موعد في العيادة | Book a Clinic Appointment</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(160deg,#0d2a43,#0b3b4f 55%,#009688);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#102a43}
+  .card{background:#fff;width:100%;max-width:520px;border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+  .logo{width:54px;height:54px;border-radius:50%;background:#009688;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800}
+  .lang{display:flex;background:#eef4f7;border-radius:999px;padding:4px}
+  .lang button{border:0;background:transparent;padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700;color:#486581}
+  .lang button.active{background:#0d2a43;color:#fff}
+  h1{font-size:28px;margin:8px 0 8px;line-height:1.25}
+  p{color:#52606d;line-height:1.7;margin:0 0 20px}
+  label{display:block;font-weight:700;margin:16px 0 7px}
+  input,select{width:100%;padding:14px 15px;border:1.5px solid #d9e2ec;border-radius:14px;font-size:16px;background:#fbfdff;outline:none}
+  input:focus,select:focus{border-color:#009688;box-shadow:0 0 0 4px rgba(0,150,136,.14)}
+  .submit{width:100%;margin-top:24px;border:0;border-radius:16px;padding:16px;background:#009688;color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+  .submit:hover{background:#007f73}
+  .note{font-size:13px;color:#829ab1;text-align:center;margin-top:14px;line-height:1.6}
+  [dir="ltr"] body{text-align:left}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <div class="logo">S</div>
+    <div class="lang" aria-label="Language">
+      <button type="button" id="btnAr" class="active" onclick="setLang('ar')">العربية</button>
+      <button type="button" id="btnEn" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+
+  <h1 id="title">حجز موعد في العيادة</h1>
+  <p id="desc">عيادة تجريبية — بإرسال النموذج توافق على استخدام اسمك ورقم موبايلك لتأكيد الحجز وإرسال تذكير قبل الموعد.</p>
+
+  <form action="https://salma-clinics.app.n8n.cloud/form/clinic-booking-form" method="post">
+    <label id="labelName" for="name">الاسم</label>
+    <input id="name" name="الاسم | Name" required autocomplete="name">
+
+    <label id="labelMobile" for="mobile">رقم الموبايل</label>
+    <input id="mobile" name="رقم الموبايل | Mobile Number" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+
+    <label id="labelService" for="service">الخدمة</label>
+    <select id="service" name="الخدمة | Service" required>
+      <option value="كشف | Checkup" data-ar="كشف" data-en="Checkup">كشف</option>
+      <option value="تنظيف | Cleaning" data-ar="تنظيف" data-en="Cleaning">تنظيف</option>
+      <option value="متابعة | Follow-up" data-ar="متابعة" data-en="Follow-up">متابعة</option>
+    </select>
+
+    <label id="labelDate" for="date">التاريخ</label>
+    <input id="date" name="التاريخ | Date" type="date" required>
+
+    <label id="labelTime" for="time">الوقت</label>
+    <select id="time" name="الوقت | Time" required>
+      <option value="11:00 ص | 11:00 AM" data-ar="11:00 ص" data-en="11:00 AM">11:00 ص</option>
+      <option value="1:00 م | 1:00 PM" data-ar="1:00 م" data-en="1:00 PM">1:00 م</option>
+      <option value="5:00 م | 5:00 PM" data-ar="5:00 م" data-en="5:00 PM">5:00 م</option>
+      <option value="7:00 م | 7:00 PM" data-ar="7:00 م" data-en="7:00 PM">7:00 م</option>
+    </select>
+
+    <button class="submit" id="submitBtn" type="submit">تأكيد الحجز</button>
+    <div class="note" id="note">سيظهر تأكيد الحجز بعد الإرسال.</div>
+  </form>
+</main>
+
+<script>
+const text = {
+  ar: {
+    dir:'rtl', lang:'ar',
+    title:'حجز موعد في العيادة',
+    desc:'عيادة تجريبية — بإرسال النموذج توافق على استخدام اسمك ورقم موبايلك لتأكيد الحجز وإرسال تذكير قبل الموعد.',
+    name:'الاسم', mobile:'رقم الموبايل', service:'الخدمة', date:'التاريخ', time:'الوقت',
+    submit:'تأكيد الحجز', note:'سيظهر تأكيد الحجز بعد الإرسال.'
+  },
+  en: {
+    dir:'ltr', lang:'en',
+    title:'Book a Clinic Appointment',
+    desc:'Demo Clinic — By submitting this form, you agree that we may use your name and mobile number to confirm your booking and send a reminder before your appointment.',
+    name:'Name', mobile:'Mobile Number', service:'Service', date:'Date', time:'Time',
+    submit:'Confirm Booking', note:'Your booking confirmation will appear after submitting.'
+  }
+};
+function setLang(lang){
+  const t=text[lang];
+  document.documentElement.lang=t.lang;
+  document.documentElement.dir=t.dir;
+  document.getElementById('title').textContent=t.title;
+  document.getElementById('desc').textContent=t.desc;
+  document.getElementById('labelName').textContent=t.name;
+  document.getElementById('labelMobile').textContent=t.mobile;
+  document.getElementById('labelService').textContent=t.service;
+  document.getElementById('labelDate').textContent=t.date;
+  document.getElementById('labelTime').textContent=t.time;
+  document.getElementById('submitBtn').textContent=t.submit;
+  document.getElementById('note').textContent=t.note;
+  document.getElementById('btnAr').classList.toggle('active', lang==='ar');
+  document.getElementById('btnEn').classList.toggle('active', lang==='en');
+  document.querySelectorAll('option').forEach(o=>{ o.textContent=o.dataset[lang]; });
+  localStorage.setItem('clinicLang', lang);
+}
+setLang(localStorage.getItem('clinicLang') || 'ar');
+document.getElementById('date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
